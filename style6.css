@@ -1,0 +1,208 @@
+/* ==========================================================================
+   RESET & BASE STYLES 
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background-color: #f5f5f5;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px 0;
+}
+
+/* Container HP (393px x 852px) */
+.phone-container {
+  width: 393px;
+  height: 852px;
+  background: #FFFDFD;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   NAVBAR (STICKY AT TOP)
+   ========================================================================== */
+.navbar {
+  width: 100%;
+  height: 52px;
+  background: white;
+  border-bottom: 1px solid #D9D9D9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.brand {
+  font-size: 14px;
+  color: black;
+  font-weight: 500;
+}
+.nav-links {
+  display: flex;
+  gap: 12px;
+}
+.nav-links a {
+  text-decoration: none;
+  font-size: 14px;
+  color: black;
+  cursor: pointer;
+}
+.nav-links a.active {
+  color: #B3595A;
+  border-bottom: 1px solid #B3595A;
+  padding-bottom: 2px;
+}
+
+/* ==========================================================================
+   LOGIKA SPA - PERPINDAHAN HALAMAN VIA JAVASCRIPT
+   ========================================================================== */
+.main-content {
+  flex: 1 0 auto; /* Memberi ruang dinamis sebelum menabrak footer */
+}
+.page-section {
+  display: none; /* Sembunyikan halaman secara default */
+  width: 100%;
+}
+.page-section.active {
+  display: block; /* Hanya tampilkan jika memiliki kelas active */
+}
+
+/* ==========================================================================
+   KOMPONEN HALAMAN: BERANDA (HOME)
+   ========================================================================== */
+#page-home { position: relative; background: #FFFDFD; }
+.bg-pink-top { width: 407px; height: 239px; left: 0; top: 0; position: absolute; background: #FCEAEA; z-index: 1; }
+.bg-pink-bottom { width: 407px; height: 562px; left: 0; top: 239px; position: absolute; background: #FCEAEA; z-index: 1; }
+.content-layer { position: relative; z-index: 2; width: 100%; }
+
+.hero { position: relative; padding: 20px 15px; height: 190px; }
+.hero-title { font-family: 'Kaushan Script', cursive; font-size: 36px; color: #B3595A; line-height: 1.2; }
+.hero-subtitle { font-family: 'Kaushan Script', cursive; font-size: 18px; color: #0D0101; margin-top: 5px; }
+.hero-desc { font-family: 'Kantumruy', sans-serif; font-size: 10px; color: black; margin-top: 4px; }
+.btn-shop { display: inline-block; margin-top: 20px; background: #E27878; color: #FFFDFD; font-family: 'Basic', sans-serif; font-size: 15px; padding: 5px 20px; border-radius: 500px; text-decoration: none; text-align: center; }
+.hero-img { position: absolute; width: 180px; height: 150px; right: -15px; top: -4px; transform: rotate(16deg); object-fit: cover; }
+
+.features-banner { width: 100%; height: 44px; background: #EEEDED; display: flex; justify-content: space-around; align-items: center; padding: 0 5px; margin-top: 10px; }
+.feature-item { font-family: 'Funnel Display', sans-serif; font-size: 11px; color: black; position: relative; }
+.feature-item:not(:last-child)::after { content: ''; position: absolute; right: -15px; top: 50%; transform: translateY(-50%); width: 1px; height: 23px; background: rgba(0, 0, 0, 0.33); }
+
+.best-seller { padding: 15px 11px; }
+.section-title { font-family: 'Kaushan Script', cursive; font-size: 36px; color: #B3595A; text-align: center; margin-bottom: 5px; }
+.decorations { display: flex; justify-content: center; align-items: center; gap: 10px; font-family: 'Belgrano', serif; font-size: 14px; color: black; margin-bottom: 15px; }
+
+/* ==========================================================================
+   REUSABLE RE-USED COMPONENT: GRID PRODUK (UNTUK HOME & KATALOG)
+   ========================================================================== */
+.product-grid.three-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 103px);
+  justify-content: center;
+  gap: 35px 15px;
+  padding: 10px 0;
+}
+.product-card { display: flex; flex-direction: column; align-items: center; }
+.product-img { width: 103px; height: 139px; object-fit: cover; }
+.product-info { width: 103px; min-height: 42px; border: 1px solid #D9D9D9; background: white; margin-top: -1px; padding: 4px 2px; text-align: center; font-family: 'Itim', cursive; font-size: 12px; color: black; display: flex; flex-direction: column; justify-content: center; line-height: 1.2; }
+.product-info.font-large { font-size: 15px; }
+
+/* ==========================================================================
+   KOMPONEN HALAMAN: KATALOG PRODUK
+   ========================================================================== */
+#page-produk { background: #FCEAEA; padding-bottom: 20px; }
+.header-title-section { text-align: center; padding: 15px 0 5px 0; }
+.page-title { font-family: 'Kaushan Script', cursive; font-size: 32px; color: #B3595A; }
+.decor-icon { font-family: 'Belgrano', serif; font-size: 15px; }
+.catalog-wrapper { width: 370px; background: #FFFDFD; margin: 10px auto; padding: 18px 10px; border-radius: 8px; }
+
+/* ==========================================================================
+   KOMPONEN HALAMAN: TENTANG KAMI
+   ========================================================================== */
+.about-hero { position: relative; width: 100%; height: 216px; padding: 15px 12px; }
+.hero-bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.46; object-fit: cover; z-index: 1; }
+.hero-content { position: relative; z-index: 2; max-width: 282px; }
+.highlight-text { font-family: 'Playfair Display', serif; font-size: 16px; color: #B3595A; margin-bottom: 10px; }
+.desc-text { font-family: 'Play', sans-serif; font-size: 10px; color: black; line-height: 1.4; }
+.floating-img-right { position: absolute; width: 110px; height: 154px; right: 8px; top: 45px; z-index: 3; }
+
+.banner-graphic-1 { width: 100%; height: 82px; object-fit: cover; }
+.stats-section { text-align: center; padding: 10px 0; }
+.stats-title { font-size: 15px; font-weight: 400; }
+.decor-row { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 5px 0; }
+.line-decor { width: 44px; height: 1px; background-color: #B3595A; }
+.decor-flower { font-family: 'Belgrano', serif; font-size: 14px; }
+.banner-graphic-2 { width: 100%; height: 62px; object-fit: cover; }
+
+.commitment-section { position: relative; width: 100%; height: 141px; padding: 15px 12px; }
+.commitment-bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.48; object-fit: cover; z-index: 1; }
+.commitment-content { position: relative; z-index: 2; max-width: 336px; }
+.commitment-title { font-family: 'Playfair Display', serif; font-size: 24px; margin: 5px 0; }
+.commitment-desc { font-family: 'Play', sans-serif; font-size: 13px; line-height: 1.4; }
+.features-showcase { width: 100%; height: 84px; object-fit: cover; }
+
+.footer-banner { position: relative; width: 100%; height: 120px; background: #FDF2F6; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.footer-sub { font-family: 'Poppins', sans-serif; font-size: 12px; margin-bottom: 4px; }
+.footer-main { font-family: 'Playfair Display', serif; font-size: 19px; color: #B3595A; }
+.floating-img-left { position: absolute; width: 94px; height: 168px; left: 0; bottom: 0; z-index: 3; }
+.bottom-bar-accent { width: 260px; height: 26px; background: #D97297; border-radius: 80px; margin: 10px auto; }
+
+/* ==========================================================================
+   KOMPONEN HALAMAN: KONTAK & PEMESANAN
+   ========================================================================== */
+.contact-hero { background: #FCEAEA; padding: 20px 15px; }
+.main-title { font-family: 'Playfair Display', serif; font-size: 24px; color: #B3595A; line-height: 1.2; margin-bottom: 8px; }
+.hero-desc { font-family: 'Play', sans-serif; font-size: 13px; line-height: 1.4; margin-bottom: 12px; }
+.btn-wa { display: inline-flex; align-items: center; gap: 8px; background: #B3595A; color: white; font-family: 'Play', sans-serif; font-size: 14px; padding: 6px 16px; border-radius: 6px; text-decoration: none; }
+.btn-wa-icon { width: 15px; height: 15px; }
+
+.info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 15px 8px; }
+.info-card { background: white; border: 1px solid #B3595A; padding: 8px; display: flex; gap: 8px; min-height: 65px; }
+.info-icon { width: 28px; height: 28px; }
+.info-text-wrapper { display: flex; flex-direction: column; }
+.info-label { font-family: 'Alatsi', sans-serif; font-size: 12px; font-weight: bold; }
+.info-detail { font-size: 9px; line-height: 1.3; }
+
+.order-section { padding: 15px 8px; }
+.section-subtitle { font-size: 12px; color: #555; margin-bottom: 10px; }
+.step-list { display: flex; flex-direction: column; gap: 8px; }
+.step-item { background: #FCEAEA; border-radius: 4px; height: 35px; display: flex; align-items: center; padding: 0 10px; gap: 10px; font-size: 12px; }
+
+.promo-banner { background: #FCEAEA; padding: 12px 8px; margin: 10px 8px; display: flex; gap: 10px; align-items: center; border-radius: 4px; }
+.promo-thumb { width: 70px; height: 55px; object-fit: cover; }
+.promo-text { font-family: 'Playfair Display', serif; font-size: 11px; margin-bottom: 6px; }
+.newsletter-form { display: flex; gap: 4px; }
+.input-email { flex-grow: 1; height: 24px; border: none; border-radius: 4px; padding: 0 8px; font-size: 10px; }
+.btn-submit { background: #B3595A; color: white; border: none; border-radius: 4px; font-size: 10px; padding: 0 8px; cursor: pointer; }
+
+/* ==========================================================================
+   GLOBAL AREA FOOTER (SINKRON DI SEMUA HALAMAN)
+   ========================================================================== */
+.footer-area {
+  background: rgba(217, 217, 217, 0.25);
+  padding: 15px 12px;
+  margin-top: auto;
+  border-top: 1px solid #E5E5E5;
+}
+.footer-top { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 15px; }
+.footer-brand-box { display: flex; gap: 8px; max-width: 140px; }
+.footer-logo { width: 35px; height: 35px; }
+.footer-brand-name { font-family: 'Berkshire Swash', cursive; font-size: 16px; }
+.footer-brand-desc { font-size: 9px; color: #666; margin-top: 4px; line-height: 1.3; }
+.footer-menu-col, .footer-payment-col { font-size: 10px; line-height: 1.6; }
+.footer-link { cursor: pointer; }
+.footer-link:hover { color: #B3595A; }
+.col-title { font-weight: bold; margin-bottom: 4px; }
+.footer-copyright { text-align: center; font-size: 9px; border-top: 1px solid rgba(0, 0, 0, 0.05); padding-top: 8px; }
